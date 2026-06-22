@@ -209,9 +209,19 @@ Die Pipeline:
 1. richtet Java 21 ein,
 2. baut die Anwendung,
 3. führt alle automatisierten Tests aus,
-4. baut das Docker-Image.
+4. baut das Docker-Image,
+5. veröffentlicht das Image bei einem Push in der GitHub Container Registry.
 
 Der aktuelle Status ist im GitHub-Repository unter `Actions` sichtbar.
+
+Das veröffentlichte Image kann folgendermaßen heruntergeladen werden:
+
+```bash
+docker pull ghcr.io/maryna-she/swtech-shefkina-uebung:latest
+```
+
+Neben dem Tag `latest` wird jedes Image zusätzlich mit dem Git-Commit-Hash
+versehen. Bei Pull Requests wird das Image nur gebaut und nicht veröffentlicht.
 
 ## Projektstruktur
 

@@ -4,6 +4,13 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+  packages: write
+
+env:
+  IMAGE_NAME: ghcr.io/maryna-she/swtech-shefkina-uebung
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -24,5 +31,19 @@ jobs:
           chmod +x mvnw
           ./mvnw --batch-mode verify
 
-      - name: Docker-Image bauen
-        run: docker build --tag movies-app:ci .
+      - name: Bei der GitHub Container Registry anmelden
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Docker-Image bauen und pushen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
+          tags: |
+            ${{ env.IMAGE_NAME }}:latest
+            ${{ env.IMAGE_NAME }}:${{ github.sha }}
