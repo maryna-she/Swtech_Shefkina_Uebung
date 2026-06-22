@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Filmverwaltung</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main>
+    <h1>Filmverwaltung</h1>
+
+    <section>
+        <h2>Alle Filme</h2>
+        <button id="load-movies" type="button">Filme laden</button>
+        <div id="movies-result"></div>
+    </section>
+
+    <section>
+        <h2>Film hinzufügen</h2>
+        <form id="create-movie-form">
+            <label for="movie-name">Name</label>
+            <input id="movie-name" name="name" required>
+            <button type="submit">Hinzufügen</button>
+        </form>
+        <div id="create-result"></div>
+    </section>
+
+    <section>
+        <h2>Film anhand der ID suchen</h2>
+        <form id="find-by-id-form">
+            <label for="search-id">ID</label>
+            <input id="search-id" name="id" required>
+            <button type="submit">Suchen</button>
+        </form>
+        <div id="id-result"></div>
+    </section>
+
+    <section>
+        <h2>Filme anhand des Namens suchen</h2>
+        <form id="find-by-name-form">
+            <label for="search-name">Name ohne Leerzeichen</label>
+            <input id="search-name" name="name" required>
+            <button type="submit">Suchen</button>
+        </form>
+        <div id="name-result"></div>
+    </section>
+
+    <section>
+        <h2>Film löschen</h2>
+        <form id="delete-movie-form">
+            <label for="delete-id">ID</label>
+            <input id="delete-id" name="id" required>
+            <button type="submit">Löschen</button>
+        </form>
+        <div id="delete-result"></div>
+    </section>
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>

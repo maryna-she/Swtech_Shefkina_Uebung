@@ -1,0 +1,31 @@
+services:
+  movies-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      DB_URL: jdbc:postgresql://movies-db:5432/movies
+      DB_USERNAME: movies
+      DB_PASSWORD: movies
+    depends_on:
+      movies-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+  movies-db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: movies
+      POSTGRES_USER: movies
+      POSTGRES_PASSWORD: movies
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U movies -d movies"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    volumes:
+      - movies-data:/var/lib/postgresql/data
+
+volumes:
+  movies-data:
